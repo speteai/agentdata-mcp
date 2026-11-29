@@ -38,10 +38,13 @@ function selectRequirement(paymentRequired, maxPaymentUsdc) {
     throw new Error('auto-pay requires an x402 v2 PAYMENT-REQUIRED response');
   }
 
+  // This client signs EIP-3009 only, so it skips options that ask for Permit2
+  // (the service offers one since 2026-11-29, listed after the EIP-3009 one).
   const accepted = paymentRequired.accepts.find((candidate) =>
     candidate?.scheme === 'exact'
       && candidate?.network === BASE_NETWORK
       && String(candidate?.asset || '').toLowerCase() === BASE_USDC
+      && (candidate?.extra?.assetTransferMethod ?? 'eip3009') === 'eip3009'
   );
   if (!accepted) throw new Error('no supported Base USDC exact payment option');
 

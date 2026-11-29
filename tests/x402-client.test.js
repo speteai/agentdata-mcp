@@ -145,3 +145,11 @@ test('a settlement that fails costs nothing against the budget', async () => {
   assert.equal(pay.spentUsdc(), '0.000000', 'a refused payment must not consume the budget');
   assert.equal((await pay('https://agentdata-api.com/x')).status, 402);
 });
+
+test('a Permit2 option is skipped: the EIP-3009 option is used even when Permit2 comes first', async () => {
+  const permit2 = { ...ACCEPTED, extra: { ...ACCEPTED.extra, assetTransferMethod: 'permit2' } };
+  const account = { address: '0x19E7E376E7C213B7E7e7e46cc70A5dD086DAff2A', signTypedData: async () => `0x${'aa'.repeat(65)}` };
+  const payload = await buildPaymentPayload({ paymentRequired: { ...REQUIRED, accepts: [permit2, ACCEPTED] }, account, maxPaymentUsdc: '0.05', nowSeconds: 1_700_000_000, nonce: `0x${'22'.repeat(32)}` });
+  assert.strictEqual(payload.accepted, ACCEPTED);
+  await assert.rejects(buildPaymentPayload({ paymentRequired: { ...REQUIRED, accepts: [permit2] }, account, maxPaymentUsdc: '0.05' }), /no supported Base USDC exact payment option/);
+});
