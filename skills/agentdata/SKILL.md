@@ -40,8 +40,8 @@ curl -s https://agentdata-api.com/info                    # live catalogue with 
 The sample is rate-limited to 30 requests a minute.
 
 **Read `/calibration` before treating an assessment as a predictor.** It reports the hit rate and
-whether it beats a naive baseline. The memecoin record shows that most new tokens collapse within a
-week whatever the assessment says: treat a memecoin assessment as a list of concrete red flags,
+whether it beats a naive baseline. Most new tokens collapse within a week whatever the assessment says (our own record of
+the Base launch list builds from 2026-12-06): treat a memecoin assessment as a list of concrete red flags,
 never as a buy or sell signal. All data is descriptive, not investment advice; the service is for
 business use: https://agentdata-api.com/terms.
 
