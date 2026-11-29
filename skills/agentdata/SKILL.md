@@ -43,10 +43,11 @@ version adds.
 **Read `/calibration` before paying for a signal as a predictor.** For each signal it reports the hit
 rate, the error, and whether it beats a naive baseline (`beatsNaive`, `beatsBaseRate`). A `false`
 there means the number is still useful as a current reading but not as a forecast. `knownWeaknesses`
-lists verdict fields that are near-constant by construction (for example a risk level that has read
+lists label fields that are near-constant by construction (for example a risk level that has read
 LOW in every observation); use the raw numbers beside them instead. The memecoin record shows that
-most new tokens collapse within a week whatever the verdict says: treat a memecoin verdict as a list of
-concrete red flags, never as a buy signal.
+most new tokens collapse within a week whatever the assessment says: treat a memecoin assessment as a
+list of concrete red flags, never as a buy or sell signal. All data is descriptive market data, not
+investment advice; terms at https://agentdata-api.com/terms.
 
 ## Step 2: paying
 
