@@ -114,6 +114,12 @@ export const TOOLS = [
     endpoint: '/api/stablecoin-peg',
   },
   {
+    name: 'get_base_launches',
+    description: 'New token launches on Base from the factories\' creation events, each assessed once with the memecoin checks and kept from $10,000 real-asset liquidity ($0.010 USDC). Use to see what just launched on Base. Not a buy signal: most new tokens die within days.',
+    inputSchema: { type: 'object', properties: { hours: { type: 'integer', description: '1-72, default 24' } }, required: [] },
+    endpoint: '/api/memecoin/launches',
+  },
+  {
     name: 'get_x402_market',
     description: 'The x402 payment market on Base per day, measured from the chain ($0.005 USDC): gasless USDC authorizations, distinct payers, Coinbase facilitator share, median amount, receiver concentration. Use to size or track the agent payment economy. Aggregates only.',
     inputSchema: { type: 'object', properties: { days: { type: 'integer', description: '1-30, default 7' } }, required: [] },
