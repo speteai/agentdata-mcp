@@ -120,6 +120,12 @@ export const TOOLS = [
     endpoint: '/api/perp-funding',
   },
   {
+    name: 'check_x402_payee',
+    description: 'Check an x402 recipient before paying it ($0.005 USDC): sanctions lists and USDC block list, wallet or contract, and its gasless USDC payment history on Base over 30 days. Use before paying a service you do not know, with the payTo address of its 402 reply.',
+    inputSchema: { type: 'object', properties: { address: { type: 'string', description: 'payTo address (0x…)' } }, required: ['address'] },
+    endpoint: '/api/x402/payee',
+  },
+  {
     name: 'get_base_launches',
     description: 'New token launches on Base from the factories\' creation events, each assessed once with the memecoin checks and kept from $10,000 real-asset liquidity ($0.010 USDC). Use to see what just launched on Base. Not a buy signal: most new tokens die within days.',
     inputSchema: { type: 'object', properties: { hours: { type: 'integer', description: '1-72, default 24' } }, required: [] },

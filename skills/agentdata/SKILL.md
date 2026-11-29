@@ -74,7 +74,7 @@ The user sets this up, not you:
 openclaw mcp add agentdata --command npx --arg=-y --arg agentdata-mcp \
   --env 'AGENTDATA_BUYER_PRIVATE_KEY=${AGENTDATA_BUYER_PRIVATE_KEY}' \
   --env AGENTDATA_SESSION_BUDGET_USDC=0.50 --no-probe
-openclaw mcp probe agentdata     # expect 16 tools
+openclaw mcp probe agentdata     # expect 17 tools
 ```
 
 `--no-probe` is needed: the check that `mcp add` runs before saving passes `${...}` through as text,
@@ -105,6 +105,7 @@ https://agentdata-api.com/llms.txt
 | USDT, DAI, USDbC peg against USDC on Base | `/api/stablecoin-peg` | $0.002 |
 | Funding and borrowing on GMX v2 perps (Arbitrum), per side, net per year | `/api/perp-funding?asset=ETH` | $0.002 |
 | The x402 payment market on Base per day (payments, payers, facilitator share) | `/api/x402/market?days=7` | $0.005 |
+| Check an x402 recipient before paying: sanctions lists, wallet or contract, its payment history | `/api/x402/payee?address=<payTo>` | $0.005 |
 | New token launches on Base, found on-chain and assessed (real-asset liquidity from $10,000) | `/api/memecoin/launches?hours=24` | $0.010 |
 | Be woken when a wallet's health falls (`webhook=` or `ntfy=`) | `/api/watch?signal=wallet-health&subject=<0x…>&op=below&threshold=1.3` | $0.010 |
 | Crypto headlines from The Defiant, each labelled (assets, sentiment, relevance) | `/api/news?hours=24` | $0.003 |
