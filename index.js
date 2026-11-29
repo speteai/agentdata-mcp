@@ -114,6 +114,12 @@ export const TOOLS = [
     endpoint: '/api/stablecoin-peg',
   },
   {
+    name: 'get_perp_funding',
+    description: 'Perpetual funding and borrowing rates on GMX v2 (Arbitrum) read from the protocol contracts ($0.002 USDC): open interest per side, which side pays, net rate per hour and per year. Use to compare the cost of holding a long or a short.',
+    inputSchema: { type: 'object', properties: { asset: { type: 'string', description: 'e.g. ETH, BTC, SOL; default all' }, limit: { type: 'integer', description: '1-150, default 25' } }, required: [] },
+    endpoint: '/api/perp-funding',
+  },
+  {
     name: 'get_base_launches',
     description: 'New token launches on Base from the factories\' creation events, each assessed once with the memecoin checks and kept from $10,000 real-asset liquidity ($0.010 USDC). Use to see what just launched on Base. Not a buy signal: most new tokens die within days.',
     inputSchema: { type: 'object', properties: { hours: { type: 'integer', description: '1-72, default 24' } }, required: [] },
