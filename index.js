@@ -37,11 +37,11 @@ export const TOOLS = [
     inputSchema: { type: 'object', properties: {}, required: [] },
     endpoint: '/api/overnight-risk-brief',
   },
-  // Memecoin risk. Every verdict is filed as a claim and scored publicly at
+  // Memecoin risk. Every assessment is filed as a claim and scored publicly at
   // /calibration after 7 days, so the record can be checked before trusting it.
   {
     name: 'get_memecoin_risk',
-    description: 'Red-flag check for one memecoin on Solana or Base ($0.005 USDC): liquidity against real assets only, mint and freeze authority, honeypot and sell tax, liquidity lock, holder concentration, every finding listed and unknowns reported as unknown. Use before buying or recommending one specific new token. Not a buy signal: most new tokens die within a week whatever the level says, and each response carries that record.',
+    description: 'Red-flag check for one memecoin on Solana, Base or Robinhood Chain ($0.005 USDC): liquidity against real assets only, mint and freeze authority, honeypot and sell tax, liquidity lock, holder concentration, every finding listed and unknowns reported as unknown. Use when assessing one specific new token. Not a buy or sell signal: most new tokens die within a week whatever the level says, and each response carries that record.',
     inputSchema: { type: 'object', properties: {
       chain: { type: 'string', enum: ['solana', 'base'], description: 'Chain the token lives on' },
       token: { type: 'string', description: 'Mint address (Solana) or 0x contract address (Base)' },
@@ -69,7 +69,7 @@ export const TOOLS = [
   },
   {
     name: 'get_new_memecoins',
-    description: 'Newest memecoin pools on Solana or Base with at least $10,000 of real liquidity, screened every 15 minutes, each with its risk verdict and the market at screening ($0.010 USDC). Use to see what just launched or to study launches. Not for one token you already know (get_memecoin_risk is cheaper). Most of these pools are dead within 7 days; each response carries the measured rate.',
+    description: 'Newest memecoin pools on Solana, Base or Robinhood Chain with at least $10,000 of real liquidity, screened every 15 minutes, each with its risk assessment and the market at screening ($0.010 USDC). Use to see what just launched or to study launches. Not for one token you already know (get_memecoin_risk is cheaper). Most of these pools are dead within 7 days; each response carries the measured rate.',
     inputSchema: { type: 'object', properties: {
       chain: { type: 'string', enum: ['solana', 'base'], default: 'solana' },
       hours: { type: 'integer', description: 'look-back window, 1-72', default: 24 },
@@ -99,7 +99,7 @@ export const TOOLS = [
   },
   {
     name: 'find_x402_services',
-    description: 'Find other paid x402 APIs that answer right now ($0.005 USDC): searches our daily census of the Coinbase Bazaar (about 34,000 listings) by words, optionally under a maximum price, and checks the top results live: does it answer 402, how fast, is the price still as listed. Use when you need a capability this server does not have, e.g. weather or web search. At most two results per host.',
+    description: 'Find other paid x402 APIs that answer right now ($0.005 USDC): searches our daily census of every Coinbase Bazaar listing by words, optionally under a maximum price, and checks the top results live: does it answer 402, how fast, is the price still as listed. Use when you need a capability this server does not have, e.g. weather or web search. At most two results per host.',
     inputSchema: { type: 'object', properties: {
       q: { type: 'string', description: 'words to look for, e.g. "weather forecast"' },
       maxPrice: { type: 'number', description: 'maximum price per call in USDC' },
@@ -245,7 +245,7 @@ export const TOOLS = [
   },
   {
     name: 'get_funding_rates',
-    description: 'Current perpetual funding rate per coin ($0.002 USDC). Use when you need what longs pay shorts right now, e.g. to judge crowding before opening a perp. Read the rate field: the long/short verdict is almost always NEUTRAL at the funding levels seen so far. For the next settlement use get_funding_predictions.',
+    description: 'Current perpetual funding rate per coin ($0.002 USDC). Use when you need what longs pay shorts right now, e.g. to see how crowded one side is. Read the rate field: the long/short label is almost always NEUTRAL at the funding levels seen so far. For the next settlement use get_funding_predictions.',
     inputSchema: { type: 'object', properties: {}, required: [] },
     endpoint: '/api/funding-rates',
   },
@@ -323,7 +323,7 @@ export const TOOLS = [
   },
   {
     name: 'get_support_resistance',
-    description: 'Support and resistance levels from fractal analysis on 4h candles ($0.005 USDC). Parameter: symbol (default BTCUSDT). Use to place entries, stops or targets around recent structure. Not scored as a forecast.',
+    description: 'Support and resistance levels from fractal analysis on 4h candles ($0.005 USDC). Parameter: symbol (default BTCUSDT). Use to see where price turned in recent 4h structure. Not scored as a forecast.',
     inputSchema: {
       type: 'object',
       properties: {
