@@ -35,7 +35,7 @@ export const TOOLS = [
   // /calibration after 7 days, so the record can be checked before trusting it.
   {
     name: 'get_memecoin_risk',
-    description: 'Red-flag check for one memecoin on Solana, Base or Robinhood Chain ($0.005 USDC): liquidity against real assets only, pool age, and on Base and Robinhood Chain honeypot, sell tax, liquidity lock and holder concentration; every finding listed and unknowns reported as unknown. Use when assessing one specific new token. Not a buy or sell signal: most new tokens die within a week whatever the level says, and each response carries that record.',
+    description: 'Red-flag check for one memecoin on Solana, Base or Robinhood Chain ($0.005 USDC): real-asset liquidity, pool age; on Solana mint and freeze authority, Token-2022 powers and holders from the chain; on Base and Robinhood Chain honeypot, sell tax, liquidity lock, holders; unknowns reported as unknown. Use when assessing one specific new token. Not a buy or sell signal: most new tokens die within a week whatever the level says, and each response carries that record.',
     inputSchema: { type: 'object', properties: {
       chain: { type: 'string', enum: ['solana', 'base'], description: 'Chain the token lives on' },
       token: { type: 'string', description: 'Mint address (Solana) or 0x contract address (Base)' },
@@ -44,7 +44,7 @@ export const TOOLS = [
   },
   {
     name: 'get_wallet_risk',
-    description: 'Lending health of one wallet on Base ($0.005 USDC): the Aave v3 position with health factor, band and how far collateral may fall before liquidation. Use before adding risk to a wallet you manage, or to check a position you are not watching. A snapshot, not a forecast; Morpho Blue, Compound, Moonwell and other chains are not covered. To be woken when it falls, use watch_condition with signal=wallet-health.',
+    description: 'Lending health of one wallet on Base ($0.005 USDC): Aave v3, Compound v3, Moonwell and every Morpho Blue market, read on-chain, with health factor, band and how far collateral may fall before liquidation, weakest first. Use before adding risk to a wallet you manage, or to check a position you are not watching. A snapshot, not a forecast; Fluid, Euler and other chains are not covered. To be woken when it falls, use watch_condition with signal=wallet-health.',
     inputSchema: { type: 'object', properties: { address: { type: 'string', description: '0x address of the wallet' } }, required: ['address'] },
     endpoint: '/api/wallet/risk',
   },
@@ -101,6 +101,24 @@ export const TOOLS = [
 
 
   // On-Chain
+  {
+    name: 'get_dex_prices',
+    description: 'ETH and BTC prices in USDC read on-chain from the deepest Uniswap v3 pool on Base ($0.002 USDC): spot and 30-minute average, pool and USDC depth. Use when you need a price you can verify on Base yourself. Not an exchange price, quoted in USDC.',
+    inputSchema: { type: 'object', properties: {}, required: [] },
+    endpoint: '/api/dex-prices',
+  },
+  {
+    name: 'get_stablecoin_peg',
+    description: 'Peg of USDT, DAI and USDbC against USDC from their Uniswap v3 pools on Base ($0.002 USDC): deviation in percent, a flag at 0.5%, thin pools marked. Use before relying on a stablecoin for payment or collateral. Cannot see a depeg of USDC itself.',
+    inputSchema: { type: 'object', properties: {}, required: [] },
+    endpoint: '/api/stablecoin-peg',
+  },
+  {
+    name: 'get_x402_market',
+    description: 'The x402 payment market on Base per day, measured from the chain ($0.005 USDC): gasless USDC authorizations, distinct payers, Coinbase facilitator share, median amount, receiver concentration. Use to size or track the agent payment economy. Aggregates only.',
+    inputSchema: { type: 'object', properties: { days: { type: 'integer', description: '1-30, default 7' } }, required: [] },
+    endpoint: '/api/x402/market',
+  },
   {
     name: 'get_gas_prices',
     description: 'Gas prices on Base and Ethereum in gwei, plus Solana priority fees ($0.002 USDC). Use before sending a transaction, to estimate its cost or to pick a chain.',

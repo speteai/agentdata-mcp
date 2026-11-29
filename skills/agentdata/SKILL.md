@@ -1,6 +1,6 @@
 ---
 name: agentdata
-description: "Crypto risk checks for agents, paid per call in USDC on Base via x402 (from $0.002, no account, no API key): memecoin risk assessments (real-asset liquidity, honeypot, sell tax, holder concentration), lending health of a wallet on Aave v3 with always-on alerts, labelled crypto headlines, crypto text classification, the Fear & Greed index, gas prices and Base network activity, signed receipts, records anchored on Base. Every assessment that makes a prediction has a public track record. Use when the user asks about a new token's risk, how close a wallet is to liquidation, crypto headlines, market mood or gas, or wants crypto data an agent can pay for itself."
+description: "Crypto risk checks for agents, paid per call in USDC on Base via x402 (from $0.002, no account, no API key): memecoin risk assessments (real-asset liquidity, honeypot, sell tax, holder concentration), lending health of a wallet on Base (Aave v3, Compound v3, Moonwell, Morpho Blue) with always-on alerts, ETH and BTC prices and stablecoin pegs read from Base DEX pools, the x402 payment market measured on-chain, labelled crypto headlines, crypto text classification, the Fear & Greed index, gas prices and Base network activity, signed receipts, records anchored on Base. Every assessment that makes a prediction has a public track record. Use when the user asks about a new token's risk, how close a wallet is to liquidation, crypto headlines, market mood or gas, or wants crypto data an agent can pay for itself."
 homepage: https://agentdata-api.com
 metadata:
   {
@@ -22,8 +22,9 @@ needs USDC only, no ETH.
 
 What sets it apart: every memecoin assessment is filed as a claim before its outcome exists, each
 day of records is committed to Base as a Merkle root, and the hit rate is published against a naive
-baseline, misses included. AgentData sells only data whose sources allow reselling it; since
-2026-11-29 it offers no exchange market data, and those endpoints answer `410`.
+baseline, misses included. AgentData sells only data whose sources allow reselling it: what it does not measure on-chain
+itself comes from sources that permit it. Since 2026-11-29 it offers no exchange market data, and
+those endpoints answer `410`.
 
 ## Step 1: start free
 
@@ -73,7 +74,7 @@ The user sets this up, not you:
 openclaw mcp add agentdata --command npx --arg=-y --arg agentdata-mcp \
   --env 'AGENTDATA_BUYER_PRIVATE_KEY=${AGENTDATA_BUYER_PRIVATE_KEY}' \
   --env AGENTDATA_SESSION_BUDGET_USDC=0.50 --no-probe
-openclaw mcp probe agentdata     # expect 11 tools
+openclaw mcp probe agentdata     # expect 14 tools
 ```
 
 `--no-probe` is needed: the check that `mcp add` runs before saving passes `${...}` through as text,
@@ -99,7 +100,10 @@ https://agentdata-api.com/llms.txt
 | Need | Endpoint | Price |
 | --- | --- | --- |
 | One memecoin on Solana, Base or Robinhood Chain | `/api/memecoin/risk?chain=base&token=<0x…>` | $0.005 |
-| How close a wallet is to liquidation on Aave v3 (Base) | `/api/wallet/risk?address=<0x…>` | $0.005 |
+| How close a wallet is to liquidation on Base (Aave v3, Compound v3, Moonwell, Morpho Blue) | `/api/wallet/risk?address=<0x…>` | $0.005 |
+| ETH and BTC price from Base DEX pools, with 30-minute average | `/api/dex-prices` | $0.002 |
+| USDT, DAI, USDbC peg against USDC on Base | `/api/stablecoin-peg` | $0.002 |
+| The x402 payment market on Base per day (payments, payers, facilitator share) | `/api/x402/market?days=7` | $0.005 |
 | Be woken when a wallet's health falls (`webhook=` or `ntfy=`) | `/api/watch?signal=wallet-health&subject=<0x…>&op=below&threshold=1.3` | $0.010 |
 | Crypto headlines from The Defiant, each labelled (assets, sentiment, relevance) | `/api/news?hours=24` | $0.003 |
 | Label one crypto text (see Privacy) | `/api/grid/classify?text=<up to 1,000 chars>` | $0.005 |
