@@ -31,7 +31,7 @@ const nextReadme = currentReadme.replace(pattern, table);
 const currentServerText = fs.readFileSync(serverUrl, 'utf8');
 const server = JSON.parse(currentServerText);
 server.version = packageJson.version;
-server.description = 'Memecoin and wallet risk checks, crypto headlines and wallet monitoring for AI agents via x402 on Base.';
+server.description = 'Memecoin and wallet risk checks, crypto headlines and wallet alerts for AI agents via x402.';
 const nextServerText = `${JSON.stringify(server, null, 2)}\n`;
 
 if (write) {
