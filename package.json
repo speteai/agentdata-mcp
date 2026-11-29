@@ -5,7 +5,7 @@
   "type": "module",
   "main": "index.js",
   "bin": {
-    "agentdata-mcp": "./index.js"
+    "agentdata-mcp": "index.js"
   },
   "files": [
     "index.js",
