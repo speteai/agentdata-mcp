@@ -160,7 +160,6 @@ No ETH needed on the buyer wallet. The AgentData facilitator pays settlement gas
 
 ## Related
 
-- **[agentdata-api](https://github.com/speteai/agentdata-api)** — the underlying service
 - **[elizaos-plugin-agentdata](https://github.com/speteai/elizaos-plugin-agentdata)** — ElizaOS plugin version
 - **[ClawHub skill `agentdata`](https://clawhub.ai/speteai/agentdata)** — OpenClaw skill
 - **Live service:** https://agentdata-api.com
