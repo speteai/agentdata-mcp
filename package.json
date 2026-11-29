@@ -1,7 +1,7 @@
 {
   "name": "agentdata-mcp",
-  "version": "1.5.1",
-  "description": "MCP server for AgentData API — crypto market data for AI agents via x402, with a recorded and anchored history",
+  "version": "2.0.0",
+  "description": "MCP server for AgentData API: memecoin and wallet risk checks, labelled crypto headlines and wallet monitoring for AI agents via x402",
   "type": "module",
   "main": "index.js",
   "bin": {
