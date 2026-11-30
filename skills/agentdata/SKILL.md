@@ -74,7 +74,7 @@ The user sets this up, not you:
 openclaw mcp add agentdata --command npx --arg=-y --arg agentdata-mcp \
   --env 'AGENTDATA_BUYER_PRIVATE_KEY=${AGENTDATA_BUYER_PRIVATE_KEY}' \
   --env AGENTDATA_SESSION_BUDGET_USDC=0.50 --no-probe
-openclaw mcp probe agentdata     # expect 17 tools
+openclaw mcp probe agentdata     # expect 18 tools
 ```
 
 `--no-probe` is needed: the check that `mcp add` runs before saving passes `${...}` through as text,
@@ -100,6 +100,7 @@ https://agentdata-api.com/llms.txt
 | Need | Endpoint | Price |
 | --- | --- | --- |
 | One memecoin on Solana, Base or Robinhood Chain | `/api/memecoin/risk?chain=base&token=<0x…>` | $0.005 |
+| Profile of a wallet on Base: type, Basename, activity, holdings, 7-day USDC flows, x402, sanctions, lending | `/api/wallet/profile?address=<0x…>` | $0.010 |
 | How close a wallet is to liquidation on Base (Aave v3, Compound v3, Moonwell, Morpho Blue) | `/api/wallet/risk?address=<0x…>` | $0.005 |
 | ETH and BTC price from Base DEX pools, with 30-minute average | `/api/dex-prices` | $0.002 |
 | USDT, DAI, USDbC peg against USDC on Base | `/api/stablecoin-peg` | $0.002 |

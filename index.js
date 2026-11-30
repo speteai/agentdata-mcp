@@ -120,6 +120,12 @@ export const TOOLS = [
     endpoint: '/api/perp-funding',
   },
   {
+    name: 'get_wallet_profile',
+    description: 'Profile of one wallet on Base from the chain ($0.010 USDC): account type and Basename, first and last transaction, holdings of the main Base tokens, 7 days of USDC flows and top counterparties, x402 payments, sanctions lists, lending health. Use before trusting, paying or following a wallet. No profit and loss, no labels.',
+    inputSchema: { type: 'object', properties: { address: { type: 'string', description: 'wallet address on Base (0x…)' } }, required: ['address'] },
+    endpoint: '/api/wallet/profile',
+  },
+  {
     name: 'check_x402_payee',
     description: 'Check an x402 recipient before paying it ($0.005 USDC): sanctions lists and USDC block list, wallet or contract, and its gasless USDC payment history on Base over 30 days. Use before paying a service you do not know, with the payTo address of its 402 reply.',
     inputSchema: { type: 'object', properties: { address: { type: 'string', description: 'payTo address (0x…)' } }, required: ['address'] },
