@@ -9,10 +9,14 @@ const serverUrl = new URL('./server.json', import.meta.url);
 const start = '<!-- tools:start -->';
 const end = '<!-- tools:end -->';
 
+// A stated price wins. "free" also appears inside paid descriptions — watch_condition's
+// "/watch/status?… stays free." made the case-insensitive FREE test label a $0.010
+// tool **free** in the README of 2.2.0 (found by an outside reader's audit, 2026-12-01).
 const priceOf = (tool) => {
-  if (/^FREE\b|FREE[.:]/i.test(tool.description)) return '**free**';
   const match = tool.description.match(/\$([0-9.]+) USDC/);
-  return match ? `$${match[1]}` : '—';
+  if (match) return `$${match[1]}`;
+  if (/\bfree\b/i.test(tool.description)) return '**free**';
+  return '—';
 };
 const escapeCell = (value) => String(value).replaceAll('|', '\\|').replaceAll('\n', ' ');
 const table = [
