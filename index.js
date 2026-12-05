@@ -35,7 +35,7 @@ export const TOOLS = [
   // /calibration after 7 days, so the record can be checked before trusting it.
   {
     name: 'get_memecoin_risk',
-    description: 'Red-flag check for one memecoin on Solana, Base or Robinhood Chain ($0.005 USDC): real-asset liquidity, pool age; on Solana mint and freeze authority, Token-2022 powers and holders from the chain; on Base and Robinhood Chain honeypot, sell tax, liquidity lock, holders; unknowns reported as unknown. Use when assessing one specific new token. Not a buy or sell signal: most new tokens die within a week whatever the level says, and each response carries that record.',
+    description: 'Red-flag check for one memecoin on Solana, Base or Robinhood Chain ($0.005 USDC): real-asset liquidity, pool age, honeypot, sell tax, liquidity lock, holders (Solana from the chain); unknowns stay unknown. Context: wash trading, the creator\'s earlier tokens; on Robinhood also Pons curve progress, full creator launch history, first-minute buyers. One-line headline included. Use when assessing one specific new token. Not a buy or sell signal: most new tokens die within a week whatever the level.',
     inputSchema: { type: 'object', properties: {
       chain: { type: 'string', enum: ['solana', 'base'], description: 'Chain the token lives on' },
       token: { type: 'string', description: 'Mint address (Solana) or 0x contract address (Base)' },
@@ -161,7 +161,7 @@ export const TOOLS = [
   // Sentiment
   {
     name: 'get_sentiment',
-    description: 'Market sentiment: the Crypto Fear & Greed Index by alternative.me with yesterday and last week ($0.002 USDC). Use for the mood of the crowd right now. Not a forecast.',
+    description: 'Market sentiment from three readings side by side ($0.002 USDC): the Crypto Fear & Greed Index by alternative.me with yesterday and last week, BTC and ETH long/short open interest and who pays funding on GMX v2, and the 24 h tone of labelled crypto news; plus whether they agree. Use for the mood of the market right now. Not a forecast, and no combined score.',
     inputSchema: { type: 'object', properties: {}, required: [] },
     endpoint: '/api/sentiment',
   },

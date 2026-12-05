@@ -1,6 +1,6 @@
 ---
 name: agentdata
-description: "Crypto risk checks for agents, paid per call in USDC on Base via x402 (from $0.002, no account, no API key): memecoin risk assessments (real-asset liquidity, honeypot, sell tax, holder concentration), lending health of a wallet on Base (Aave v3, Compound v3, Moonwell, Morpho Blue) with always-on alerts, ETH and BTC prices and stablecoin pegs read from Base DEX pools, the x402 payment market measured on-chain, labelled crypto headlines, crypto text classification, the Fear & Greed index, gas prices and Base network activity, signed receipts, records anchored on Base. Every assessment that makes a prediction has a public track record. Use when the user asks about a new token's risk, how close a wallet is to liquidation, crypto headlines, market mood or gas, or wants crypto data an agent can pay for itself."
+description: "Crypto risk checks for agents, paid per call in USDC on Base via x402 (from $0.002, no account, no API key): memecoin risk assessments with a one-line headline (real-asset liquidity, honeypot, sell tax, holder concentration, wash trading, the creator's earlier tokens; on Robinhood Chain also Pons tokens still on their bonding curve), lending health of a wallet on Base (Aave v3, Compound v3, Moonwell, Morpho Blue) with always-on alerts, ETH and BTC prices and stablecoin pegs read from Base DEX pools, the x402 payment market measured on-chain, labelled crypto headlines, crypto text classification, market sentiment from three readings (Fear & Greed, GMX positioning, news tone), gas prices and Base network activity, signed receipts, records anchored on Base. Every assessment that makes a prediction has a public track record. Use when the user asks about a new token's risk, how close a wallet is to liquidation, crypto headlines, market mood or gas, or wants crypto data an agent can pay for itself."
 homepage: https://agentdata-api.com
 metadata:
   {
@@ -99,7 +99,7 @@ https://agentdata-api.com/llms.txt
 
 | Need | Endpoint | Price |
 | --- | --- | --- |
-| One memecoin on Solana, Base or Robinhood Chain | `/api/memecoin/risk?chain=base&token=<0x…>` | $0.005 |
+| One memecoin on Solana, Base or Robinhood Chain (also Pons tokens still on their curve) | `/api/memecoin/risk?chain=base&token=<0x…>` | $0.005 |
 | Profile of a wallet on Base: type, Basename, activity, holdings, 7-day USDC flows, x402, sanctions, lending | `/api/wallet/profile?address=<0x…>` | $0.010 |
 | How close a wallet is to liquidation on Base (Aave v3, Compound v3, Moonwell, Morpho Blue) | `/api/wallet/risk?address=<0x…>` | $0.005 |
 | ETH and BTC price from Base DEX pools, with 30-minute average | `/api/dex-prices` | $0.002 |
@@ -111,7 +111,7 @@ https://agentdata-api.com/llms.txt
 | Be woken when a wallet's health falls (`webhook=` or `ntfy=`) | `/api/watch?signal=wallet-health&subject=<0x…>&op=below&threshold=1.3` | $0.010 |
 | Crypto headlines from The Defiant, each labelled (assets, sentiment, relevance) | `/api/news?hours=24` | $0.003 |
 | Label one crypto text (see Privacy) | `/api/grid/classify?text=<up to 1,000 chars>` | $0.005 |
-| Market mood | `/api/sentiment` | $0.002 |
+| Market mood: Fear & Greed, GMX positioning, news tone | `/api/sentiment` | $0.002 |
 | Gas on Base and Ethereum, Solana priority fees | `/api/gas-prices` | $0.002 |
 | Base network activity | `/api/base-activity` | $0.003 |
 
