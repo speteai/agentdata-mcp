@@ -1,6 +1,6 @@
 ---
 name: agentdata
-description: "Crypto risk checks for agents, paid per call in USDC on Base via x402 (from $0.002, no account, no API key): memecoin risk assessments with a one-line headline (real-asset liquidity, honeypot, sell tax, holder concentration, wash trading, the creator's earlier tokens; on Robinhood Chain also Pons tokens still on their bonding curve), lending health of a wallet on Base (Aave v3, Compound v3, Moonwell, Morpho Blue) with always-on alerts, ETH and BTC prices and stablecoin pegs read from Base DEX pools, the x402 payment market measured on-chain, labelled crypto headlines, crypto text classification, market sentiment from three readings (Fear & Greed, GMX positioning, news tone), gas prices and Base network activity, signed receipts, records anchored on Base. Every assessment that makes a prediction has a public track record. Use when the user asks about a new token's risk, how close a wallet is to liquidation, crypto headlines, market mood or gas, or wants crypto data an agent can pay for itself."
+description: "Crypto risk checks for agents, paid per call in USDC on Base via x402 (the memecoin risk check and sentiment also in USDG on Robinhood Chain) (from $0.002, no account, no API key): memecoin risk assessments with a one-line headline (real-asset liquidity, honeypot, sell tax, holder concentration, wash trading, the creator's earlier tokens; on Robinhood Chain also Pons tokens still on their bonding curve), lending health of a wallet on Base (Aave v3, Compound v3, Moonwell, Morpho Blue) with always-on alerts, ETH and BTC prices and stablecoin pegs read from Base DEX pools, the x402 payment market measured on-chain, labelled crypto headlines, crypto text classification, market sentiment from three readings (Fear & Greed, GMX positioning, news tone), gas prices and Base network activity, signed receipts, records anchored on Base. Every assessment that makes a prediction has a public track record. Use when the user asks about a new token's risk, how close a wallet is to liquidation, crypto headlines, market mood or gas, or wants crypto data an agent can pay for itself."
 homepage: https://agentdata-api.com
 metadata:
   {
@@ -16,7 +16,7 @@ metadata:
 # AgentData
 
 Crypto risk checks at `https://agentdata-api.com`, sold per request through the x402 protocol: an
-endpoint answers `402 Payment Required` with its price, the caller pays in USDC on Base, and the data
+endpoint answers `402 Payment Required` with its price, the caller pays in USDC on Base (the memecoin risk check and sentiment also accept USDG on Robinhood Chain), and the data
 comes back. No account and no API key. Settlement gas is paid by the service, so the buying wallet
 needs USDC only, no ETH.
 
