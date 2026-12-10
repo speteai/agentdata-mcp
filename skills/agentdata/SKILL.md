@@ -74,7 +74,7 @@ The user sets this up, not you:
 openclaw mcp add agentdata --command npx --arg=-y --arg agentdata-mcp \
   --env 'AGENTDATA_BUYER_PRIVATE_KEY=${AGENTDATA_BUYER_PRIVATE_KEY}' \
   --env AGENTDATA_SESSION_BUDGET_USDC=0.50 --no-probe
-openclaw mcp probe agentdata     # expect 22 tools
+openclaw mcp probe agentdata     # expect 24 tools
 ```
 
 `--no-probe` is needed: the check that `mcp add` runs before saving passes `${...}` through as text,
@@ -107,6 +107,8 @@ https://agentdata-api.com/llms.txt
 | Funding and borrowing on GMX v2 perps (Arbitrum), per side, net per year | `/api/perp-funding?asset=ETH` | $0.002 |
 | Positioning on GMX v2 per asset: open interest long/short, long share, change over 1 h / 24 h / 7 d | `/api/perp-positioning?asset=ETH` | $0.003 |
 | Hourly candles of liquid Base pairs (ETH, BTC, LSTs, EURC, AERO, VIRTUAL …) from Uniswap v3 swaps, checked against a second pool | `/api/dex-candles?pair=ETH-USDC` | $0.003 |
+| Gas advice for Base, Ethereum or Arbitrum: send now or wait, fee fields, cost of a transfer or swap | `/api/gas-advice?chain=ethereum` | $0.002 |
+| Liquidations in Base lending (Aave v3, Compound v3, Moonwell, Morpho Blue), per protocol and asset | `/api/liquidations?hours=24` | $0.003 |
 | Price of a token on Robinhood Chain (Uniswap v4, v3, v2-style pools): USD price, change 1 h / 24 h, volume, hourly candles | `/api/robinhood/price?token=0x…` | $0.003 |
 | Most traded tokens, risers or fallers on Robinhood Chain (Uniswap v4, v3, v2-style pools) | `/api/robinhood/movers?sort=volume` | $0.003 |
 | The x402 payment market on Base per day (payments, payers, facilitator share) | `/api/x402/market?days=7` | $0.005 |

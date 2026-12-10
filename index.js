@@ -126,6 +126,18 @@ export const TOOLS = [
     endpoint: '/api/perp-positioning',
   },
   {
+    name: 'get_liquidations',
+    description: 'Liquidations in Base lending (Aave v3, Compound v3, Moonwell, Morpho Blue) over 1-168 hours from the protocols\' own events ($0.003 USDC): count and USD per protocol, collateral and debt asset, bad debt, largest liquidations, hourly series; no borrower addresses. Use to gauge forced selling and lending stress on Base.',
+    inputSchema: { type: 'object', properties: { hours: { type: 'integer', description: '1-168, default 24' }, limit: { type: 'integer', description: '1-25, default 10' } }, required: [] },
+    endpoint: '/api/liquidations',
+  },
+  {
+    name: 'get_gas_advice',
+    description: 'Send now or wait? Gas advice for Base, Ethereum or Arbitrum One from our own fee samples and 7 days of history ($0.002 USDC): recommendation with reason, ready EIP-1559 fee fields in wei, the week percentile, cheapest UTC hours, cost of a transfer, token transfer and swap in ETH and USD. Use before sending a transaction.',
+    inputSchema: { type: 'object', properties: { chain: { type: 'string', description: 'base (default), ethereum or arbitrum' } }, required: [] },
+    endpoint: '/api/gas-advice',
+  },
+  {
     name: 'get_dex_candles',
     description: 'Hourly candles of liquid Base pairs (ETH, BTC, cbETH, wstETH, EURC, USDT, AERO, VIRTUAL, DEGEN, BRETT) from our own reads of every Uniswap v3 swap ($0.003 USDC): OHLC, volume, buys and sells up to 7 days, 24-hour change, last close checked against a second pool. Use for a verifiable on-chain price history.',
     inputSchema: { type: 'object', properties: { pair: { type: 'string', description: 'e.g. ETH-USDC, BTC-USDC, AERO-ETH' }, hours: { type: 'integer', description: '1-168, default 24' } }, required: ['pair'] },
