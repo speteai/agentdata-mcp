@@ -6,6 +6,10 @@
 [![x402 v2](https://img.shields.io/badge/x402-v2-00D395)](https://www.x402.org)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
+## Examples
+
+Runnable examples in [`examples/`](examples/): look at a price without paying (curl), pay one call from code with the official x402 client (Node), and connect an agent over MCP.
+
 ## What this is
 
 A thin MCP wrapper around the [AgentData API](https://agentdata-api.com), a production x402 service on Base Mainnet. Free tools work through the remote MCP immediately. Paid tools accept a caller-signed payment payload or auto-pay through the local stdio package.
@@ -96,6 +100,10 @@ live catalogue comparison both run before publication, so tool counts and prices
 | `get_stablecoin_peg` | $0.002 | Peg of USDT, DAI and USDbC against USDC from their Uniswap v3 pools on Base ($0.002 USDC): deviation in percent, a flag at 0.5%, thin pools marked. Use before relying on a stablecoin for payment or collateral. Cannot see a depeg of USDC itself. |
 | `get_perp_funding` | $0.002 | Perpetual funding and borrowing rates on GMX v2 (Arbitrum) read from the protocol contracts ($0.002 USDC): open interest per side, which side pays, net rate per hour and per year. Use to compare the cost of holding a long or a short. |
 | `get_perp_positioning` | $0.003 | Perp positioning on GMX v2 (Arbitrum) per asset, read from the protocol contracts ($0.003 USDC): open interest long and short, long share, and how open interest and the long share changed over 1 hour, 24 hours and 7 days from our own recorded reads. Use to see whether traders are adding longs or shorts. |
+| `get_chain_balances` | $0.002 | Balances of one address on Base, Arbitrum or Robinhood Chain read from the chain ($0.002 USDC): native ETH and the main tokens, USD values where priced, block and its age. Use before sending from or to an address. |
+| `get_chain_account` | $0.002 | What an address is on Base, Arbitrum or Robinhood Chain ($0.002 USDC): plain wallet, wallet with an EIP-7702 delegation and to which contract, or contract (proxy implementation, ERC-20 symbol); transaction count and native balance. Use before trusting or paying an address. |
+| `get_chain_tx` | $0.002 | One transaction on Base, Arbitrum or Robinhood Chain decoded ($0.002 USDC): status, fee, method, every token transfer and approval with symbol and amount, x402 authorisations; cross-checked through a second RPC. Use to confirm what a transaction did. |
+| `get_chain_token` | $0.002 | One token contract on Base, Arbitrum or Robinhood Chain ($0.002 USDC): name, symbol, decimals, total supply, proxy implementation, whether it is a main token we know; supply cross-checked through a second RPC. Use before handling an unfamiliar token. |
 | `get_liquidations` | $0.003 | Liquidations in Base lending (Aave v3, Compound v3, Moonwell, Morpho Blue) over 1-168 hours from the protocols' own events ($0.003 USDC): count and USD per protocol, collateral and debt asset, bad debt, largest liquidations, hourly series; no borrower addresses. Use to gauge forced selling and lending stress on Base. |
 | `get_gas_advice` | $0.002 | Send now or wait? Gas advice for Base, Ethereum or Arbitrum One from our own fee samples and 7 days of history ($0.002 USDC): recommendation with reason, ready EIP-1559 fee fields in wei, the week percentile, cheapest UTC hours, cost of a transfer, token transfer and swap in ETH and USD. Use before sending a transaction. |
 | `get_dex_candles` | $0.003 | Hourly candles of liquid Base pairs (ETH, BTC, cbETH, wstETH, EURC, USDT, AERO, VIRTUAL, DEGEN, BRETT) from our own reads of every Uniswap v3 swap ($0.003 USDC): OHLC, volume, buys and sells up to 7 days, 24-hour change, last close checked against a second pool. Use for a verifiable on-chain price history. |

@@ -126,6 +126,30 @@ export const TOOLS = [
     endpoint: '/api/perp-positioning',
   },
   {
+    name: 'get_chain_balances',
+    description: 'Balances of one address on Base, Arbitrum or Robinhood Chain read from the chain ($0.002 USDC): native ETH and the main tokens, USD values where priced, block and its age. Use before sending from or to an address.',
+    inputSchema: { type: 'object', properties: { chain: { type: 'string', description: 'base, arbitrum or robinhood' }, address: { type: 'string', description: '0x address' } }, required: ['chain', 'address'] },
+    endpoint: '/api/chain/balances',
+  },
+  {
+    name: 'get_chain_account',
+    description: 'What an address is on Base, Arbitrum or Robinhood Chain ($0.002 USDC): plain wallet, wallet with an EIP-7702 delegation and to which contract, or contract (proxy implementation, ERC-20 symbol); transaction count and native balance. Use before trusting or paying an address.',
+    inputSchema: { type: 'object', properties: { chain: { type: 'string', description: 'base, arbitrum or robinhood' }, address: { type: 'string', description: '0x address' } }, required: ['chain', 'address'] },
+    endpoint: '/api/chain/account',
+  },
+  {
+    name: 'get_chain_tx',
+    description: 'One transaction on Base, Arbitrum or Robinhood Chain decoded ($0.002 USDC): status, fee, method, every token transfer and approval with symbol and amount, x402 authorisations; cross-checked through a second RPC. Use to confirm what a transaction did.',
+    inputSchema: { type: 'object', properties: { chain: { type: 'string', description: 'base, arbitrum or robinhood' }, hash: { type: 'string', description: 'transaction hash (0x + 64 hex)' } }, required: ['chain', 'hash'] },
+    endpoint: '/api/chain/tx',
+  },
+  {
+    name: 'get_chain_token',
+    description: 'One token contract on Base, Arbitrum or Robinhood Chain ($0.002 USDC): name, symbol, decimals, total supply, proxy implementation, whether it is a main token we know; supply cross-checked through a second RPC. Use before handling an unfamiliar token.',
+    inputSchema: { type: 'object', properties: { chain: { type: 'string', description: 'base, arbitrum or robinhood' }, address: { type: 'string', description: 'token contract address (0x…)' } }, required: ['chain', 'address'] },
+    endpoint: '/api/chain/token',
+  },
+  {
     name: 'get_liquidations',
     description: 'Liquidations in Base lending (Aave v3, Compound v3, Moonwell, Morpho Blue) over 1-168 hours from the protocols\' own events ($0.003 USDC): count and USD per protocol, collateral and debt asset, bad debt, largest liquidations, hourly series; no borrower addresses. Use to gauge forced selling and lending stress on Base.',
     inputSchema: { type: 'object', properties: { hours: { type: 'integer', description: '1-168, default 24' }, limit: { type: 'integer', description: '1-25, default 10' } }, required: [] },
