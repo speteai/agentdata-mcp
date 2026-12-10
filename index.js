@@ -126,6 +126,18 @@ export const TOOLS = [
     endpoint: '/api/perp-positioning',
   },
   {
+    name: 'get_robinhood_price',
+    description: 'Price of one token on Robinhood Chain from our own index of its Uniswap v4 swaps ($0.003 USDC): price in ETH or USDG and in USD, change over 1 and 24 hours, 24-hour volume and trades, hourly candles up to 7 days. Use for tokens on Robinhood Chain; covers Uniswap v4 pools only.',
+    inputSchema: { type: 'object', properties: { token: { type: 'string', description: 'token address on Robinhood Chain (0x…)' }, hours: { type: 'integer', description: 'candles, 1-168, default 24' } }, required: ['token'] },
+    endpoint: '/api/robinhood/price',
+  },
+  {
+    name: 'get_robinhood_movers',
+    description: 'Most traded tokens on Robinhood Chain, or the largest risers or fallers, over 1-72 hours from our own Uniswap v4 swap index ($0.003 USDC): USD price, change, volume, trades. Thin tokens and volume from a few huge trades are left out. Use to see what trades on Robinhood Chain.',
+    inputSchema: { type: 'object', properties: { sort: { type: 'string', description: 'volume, gainers or losers' }, hours: { type: 'integer', description: '1-72, default 24' }, limit: { type: 'integer', description: '1-50, default 25' } }, required: [] },
+    endpoint: '/api/robinhood/movers',
+  },
+  {
     name: 'get_wallet_profile',
     description: 'Profile of one wallet on Base from the chain ($0.010 USDC): account type and Basename, first and last transaction, holdings of the main Base tokens, 7 days of USDC flows and top counterparties, x402 payments, sanctions lists, lending health. Use before trusting, paying or following a wallet. No profit and loss, no labels.',
     inputSchema: { type: 'object', properties: { address: { type: 'string', description: 'wallet address on Base (0x…)' } }, required: ['address'] },
