@@ -126,6 +126,12 @@ export const TOOLS = [
     endpoint: '/api/perp-positioning',
   },
   {
+    name: 'get_dex_candles',
+    description: 'Hourly candles of liquid Base pairs (ETH, BTC, cbETH, wstETH, EURC, USDT, AERO, VIRTUAL, DEGEN, BRETT) from our own reads of every Uniswap v3 swap ($0.003 USDC): OHLC, volume, buys and sells up to 7 days, 24-hour change, last close checked against a second pool. Use for a verifiable on-chain price history.',
+    inputSchema: { type: 'object', properties: { pair: { type: 'string', description: 'e.g. ETH-USDC, BTC-USDC, AERO-ETH' }, hours: { type: 'integer', description: '1-168, default 24' } }, required: ['pair'] },
+    endpoint: '/api/dex-candles',
+  },
+  {
     name: 'get_robinhood_price',
     description: 'Price of one token on Robinhood Chain from our own index of its swaps ($0.003 USDC): price in ETH or USDG and in USD, change over 1 and 24 hours, 24-hour volume and trades, hourly candles up to 7 days. Use for tokens on Robinhood Chain; covers Uniswap v4, v3 and v2-style pools.',
     inputSchema: { type: 'object', properties: { token: { type: 'string', description: 'token address on Robinhood Chain (0x…)' }, hours: { type: 'integer', description: 'candles, 1-168, default 24' } }, required: ['token'] },
