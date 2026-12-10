@@ -106,8 +106,8 @@ https://agentdata-api.com/llms.txt
 | USDT, DAI, USDbC peg against USDC on Base | `/api/stablecoin-peg` | $0.002 |
 | Funding and borrowing on GMX v2 perps (Arbitrum), per side, net per year | `/api/perp-funding?asset=ETH` | $0.002 |
 | Positioning on GMX v2 per asset: open interest long/short, long share, change over 1 h / 24 h / 7 d | `/api/perp-positioning?asset=ETH` | $0.003 |
-| Price of a token on Robinhood Chain (Uniswap v4): USD price, change 1 h / 24 h, volume, hourly candles | `/api/robinhood/price?token=0x…` | $0.003 |
-| Most traded tokens, risers or fallers on Robinhood Chain (Uniswap v4) | `/api/robinhood/movers?sort=volume` | $0.003 |
+| Price of a token on Robinhood Chain (Uniswap v4, v3, v2-style pools): USD price, change 1 h / 24 h, volume, hourly candles | `/api/robinhood/price?token=0x…` | $0.003 |
+| Most traded tokens, risers or fallers on Robinhood Chain (Uniswap v4, v3, v2-style pools) | `/api/robinhood/movers?sort=volume` | $0.003 |
 | The x402 payment market on Base per day (payments, payers, facilitator share) | `/api/x402/market?days=7` | $0.005 |
 | Check an x402 recipient before paying: sanctions lists, wallet or contract, its payment history | `/api/x402/payee?address=<payTo>` | $0.005 |
 | New token launches on Base, found on-chain and assessed (real-asset liquidity from $10,000) | `/api/memecoin/launches?hours=24` | $0.010 |
