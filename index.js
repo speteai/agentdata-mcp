@@ -120,6 +120,12 @@ export const TOOLS = [
     endpoint: '/api/perp-funding',
   },
   {
+    name: 'get_perp_positioning',
+    description: 'Perp positioning on GMX v2 (Arbitrum) per asset, read from the protocol contracts ($0.003 USDC): open interest long and short, long share, and how open interest and the long share changed over 1 hour, 24 hours and 7 days from our own recorded reads. Use to see whether traders are adding longs or shorts.',
+    inputSchema: { type: 'object', properties: { asset: { type: 'string', description: 'e.g. ETH, BTC, SOL; default all' }, limit: { type: 'integer', description: '1-50, default 20' } }, required: [] },
+    endpoint: '/api/perp-positioning',
+  },
+  {
     name: 'get_wallet_profile',
     description: 'Profile of one wallet on Base from the chain ($0.010 USDC): account type and Basename, first and last transaction, holdings of the main Base tokens, 7 days of USDC flows and top counterparties, x402 payments, sanctions lists, lending health. Use before trusting, paying or following a wallet. No profit and loss, no labels.',
     inputSchema: { type: 'object', properties: { address: { type: 'string', description: 'wallet address on Base (0x…)' } }, required: ['address'] },

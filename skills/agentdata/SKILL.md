@@ -74,7 +74,7 @@ The user sets this up, not you:
 openclaw mcp add agentdata --command npx --arg=-y --arg agentdata-mcp \
   --env 'AGENTDATA_BUYER_PRIVATE_KEY=${AGENTDATA_BUYER_PRIVATE_KEY}' \
   --env AGENTDATA_SESSION_BUDGET_USDC=0.50 --no-probe
-openclaw mcp probe agentdata     # expect 18 tools
+openclaw mcp probe agentdata     # expect 19 tools
 ```
 
 `--no-probe` is needed: the check that `mcp add` runs before saving passes `${...}` through as text,
@@ -105,6 +105,7 @@ https://agentdata-api.com/llms.txt
 | ETH and BTC price from Base DEX pools, with 30-minute average | `/api/dex-prices` | $0.002 |
 | USDT, DAI, USDbC peg against USDC on Base | `/api/stablecoin-peg` | $0.002 |
 | Funding and borrowing on GMX v2 perps (Arbitrum), per side, net per year | `/api/perp-funding?asset=ETH` | $0.002 |
+| Positioning on GMX v2 per asset: open interest long/short, long share, change over 1 h / 24 h / 7 d | `/api/perp-positioning?asset=ETH` | $0.003 |
 | The x402 payment market on Base per day (payments, payers, facilitator share) | `/api/x402/market?days=7` | $0.005 |
 | Check an x402 recipient before paying: sanctions lists, wallet or contract, its payment history | `/api/x402/payee?address=<payTo>` | $0.005 |
 | New token launches on Base, found on-chain and assessed (real-asset liquidity from $10,000) | `/api/memecoin/launches?hours=24` | $0.010 |
