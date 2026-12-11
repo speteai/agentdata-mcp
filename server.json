@@ -7,12 +7,40 @@
     "url": "https://github.com/speteai/agentdata-mcp",
     "source": "github"
   },
-  "version": "2.6.0",
+  "version": "2.7.0",
   "websiteUrl": "https://agentdata-api.com",
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://agentdata-api.com/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "agentdata-mcp",
+      "version": "2.7.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "AGENTDATA_BUYER_PRIVATE_KEY",
+          "description": "Optional. Private key of a dedicated low-balance Base wallet; with it, paid tools pay themselves in USDC via x402.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "AGENTDATA_MAX_PAYMENT_USDC",
+          "description": "Optional per-call cap in USDC (default 0.05).",
+          "isRequired": false
+        },
+        {
+          "name": "AGENTDATA_SESSION_BUDGET_USDC",
+          "description": "Optional total budget per process in USDC (default 1.00).",
+          "isRequired": false
+        }
+      ]
     }
   ]
 }

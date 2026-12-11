@@ -1,7 +1,7 @@
 {
   "name": "agentdata-mcp",
-  "version": "2.6.0",
-  "description": "MCP server for AgentData API: memecoin and wallet risk checks, labelled crypto headlines and wallet monitoring for AI agents via x402",
+  "version": "2.7.0",
+  "description": "MCP server for AgentData API: token rug checks, wallet liquidation risk, DeFi liquidations, GMX funding, on-chain prices, gas advice and chain lookups for AI agents, paid per call via x402",
   "type": "module",
   "main": "index.js",
   "bin": {
@@ -39,5 +39,6 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",
     "viem": "^2.47.12"
-  }
+  },
+  "mcpName": "io.github.speteai/agentdata-mcp"
 }

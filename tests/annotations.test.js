@@ -21,3 +21,15 @@ test('paid tools are never read-only, free tools are', () => {
 test('every paid tool quotes its price', () => {
   for (const t of TOOLS.filter((x) => !isFree(x))) assert.match(t.description, /\$[0-9.]+ USDC/, t.name);
 });
+
+test('instructions name the main tools; every tool has a short title; paid tools carry their price as data', async () => {
+  const { MCP_INSTRUCTIONS, toolListEntry } = await import('../index.js');
+  assert.ok(MCP_INSTRUCTIONS.length >= 800 && MCP_INSTRUCTIONS.length <= 4096);
+  for (const n of ['get_memecoin_risk', 'get_wallet_risk', 'get_tool_pricing']) assert.ok(MCP_INSTRUCTIONS.includes(n), n);
+  for (const t of TOOLS) {
+    const e = toolListEntry(t);
+    assert.ok(e.title && e.title.length <= 40 && e.annotations.title === e.title, t.name);
+    if (isFree(t)) assert.equal(e._meta, undefined, t.name);
+    else assert.match(e._meta['com.agentdata-api/price'].usdc, /^0\.\d+$/, t.name);
+  }
+});

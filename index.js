@@ -35,10 +35,10 @@ export const TOOLS = [
   // /calibration after 7 days, so the record can be checked before trusting it.
   {
     name: 'get_memecoin_risk',
-    description: 'Red-flag check for one memecoin on Solana, Base or Robinhood Chain ($0.005 USDC): real-asset liquidity, pool age, honeypot, sell tax, liquidity lock, holders (Solana from the chain); unknowns stay unknown. Context: wash trading, the creator\'s earlier tokens; on Robinhood also Pons curve progress, full creator launch history, first-minute buyers. One-line headline included. Use when assessing one specific new token. Not a buy or sell signal: most new tokens die within a week whatever the level.',
+    description: 'Token rug check and honeypot check for one memecoin on Solana, Base or Robinhood Chain ($0.005 USDC): real-asset liquidity, pool age, sell tax, liquidity lock, holders; unknowns stay unknown. Context: wash trading, the creator\'s earlier tokens; on Robinhood also Pons curve progress and first-minute buyers. One-line headline included. Use when assessing one specific token. Not a buy or sell signal: most new tokens die within a week whatever the level.',
     inputSchema: { type: 'object', properties: {
-      chain: { type: 'string', enum: ['solana', 'base'], description: 'Chain the token lives on' },
-      token: { type: 'string', description: 'Mint address (Solana) or 0x contract address (Base)' },
+      chain: { type: 'string', enum: ['solana', 'base', 'robinhood'], description: 'Chain the token lives on' },
+      token: { type: 'string', description: 'Mint address (Solana) or 0x contract address (Base, Robinhood Chain)' },
     }, required: ['chain', 'token'] },
     endpoint: '/api/memecoin/risk',
   },
@@ -71,7 +71,7 @@ export const TOOLS = [
   },
   {
     name: 'try_sentiment',
-    description: 'FREE SAMPLE, no payment: the Fear & Greed component of market sentiment. Use once to test the connection or for a rough mood reading. Rate-limited to 30 requests/min. The paid get_sentiment returns the same index with yesterday and last week.',
+    description: 'FREE SAMPLE, no payment: the Fear & Greed component of market sentiment. Use once to test the connection or for a rough mood reading. Rate-limited to 30 requests/min. The paid get_sentiment adds GMX long/short positioning, 24-hour news tone and whether the three agree.',
     inputSchema: { type: 'object', properties: {}, required: [] },
     endpoint: '/api/try/sentiment',
   },
@@ -128,43 +128,43 @@ export const TOOLS = [
   {
     name: 'get_chain_balances',
     description: 'Balances of one address on Base, Arbitrum or Robinhood Chain read from the chain ($0.002 USDC): native ETH and the main tokens, USD values where priced, block and its age. Use before sending from or to an address.',
-    inputSchema: { type: 'object', properties: { chain: { type: 'string', description: 'base, arbitrum or robinhood' }, address: { type: 'string', description: '0x address' } }, required: ['chain', 'address'] },
+    inputSchema: { type: 'object', properties: { chain: { type: 'string', enum: ['base', 'arbitrum', 'robinhood'], description: 'base, arbitrum or robinhood (Robinhood Chain)' }, address: { type: 'string', description: '0x address' } }, required: ['chain', 'address'] },
     endpoint: '/api/chain/balances',
   },
   {
     name: 'get_chain_account',
     description: 'What an address is on Base, Arbitrum or Robinhood Chain ($0.002 USDC): plain wallet, wallet with an EIP-7702 delegation and to which contract, or contract (proxy implementation, ERC-20 symbol); transaction count and native balance. Use before trusting or paying an address.',
-    inputSchema: { type: 'object', properties: { chain: { type: 'string', description: 'base, arbitrum or robinhood' }, address: { type: 'string', description: '0x address' } }, required: ['chain', 'address'] },
+    inputSchema: { type: 'object', properties: { chain: { type: 'string', enum: ['base', 'arbitrum', 'robinhood'], description: 'base, arbitrum or robinhood (Robinhood Chain)' }, address: { type: 'string', description: '0x address' } }, required: ['chain', 'address'] },
     endpoint: '/api/chain/account',
   },
   {
     name: 'get_chain_tx',
     description: 'One transaction on Base, Arbitrum or Robinhood Chain decoded ($0.002 USDC): status, fee, method, every token transfer and approval with symbol and amount, x402 authorisations; cross-checked through a second RPC. Use to confirm what a transaction did.',
-    inputSchema: { type: 'object', properties: { chain: { type: 'string', description: 'base, arbitrum or robinhood' }, hash: { type: 'string', description: 'transaction hash (0x + 64 hex)' } }, required: ['chain', 'hash'] },
+    inputSchema: { type: 'object', properties: { chain: { type: 'string', enum: ['base', 'arbitrum', 'robinhood'], description: 'base, arbitrum or robinhood (Robinhood Chain)' }, hash: { type: 'string', description: 'transaction hash (0x + 64 hex)' } }, required: ['chain', 'hash'] },
     endpoint: '/api/chain/tx',
   },
   {
     name: 'get_chain_token',
     description: 'One token contract on Base, Arbitrum or Robinhood Chain ($0.002 USDC): name, symbol, decimals, total supply, proxy implementation, whether it is a main token we know; supply cross-checked through a second RPC. Use before handling an unfamiliar token.',
-    inputSchema: { type: 'object', properties: { chain: { type: 'string', description: 'base, arbitrum or robinhood' }, address: { type: 'string', description: 'token contract address (0x…)' } }, required: ['chain', 'address'] },
+    inputSchema: { type: 'object', properties: { chain: { type: 'string', enum: ['base', 'arbitrum', 'robinhood'], description: 'base, arbitrum or robinhood (Robinhood Chain)' }, address: { type: 'string', description: 'token contract address (0x…)' } }, required: ['chain', 'address'] },
     endpoint: '/api/chain/token',
   },
   {
     name: 'get_liquidations',
-    description: 'Liquidations in Base lending (Aave v3, Compound v3, Moonwell, Morpho Blue) over 1-168 hours from the protocols\' own events ($0.003 USDC): count and USD per protocol, collateral and debt asset, bad debt, largest liquidations, hourly series; no borrower addresses. Use to gauge forced selling and lending stress on Base.',
+    description: 'DeFi liquidations over 1-168 hours from the protocols\' own events ($0.003 USDC): Base lending (Aave v3, Compound v3, Moonwell, Morpho Blue) with count and USD per protocol, collateral and debt asset, bad debt, largest cases and an hourly series, plus GMX v2 perps on Arbitrum by market and side (position size closed). No borrower or trader addresses. Use to gauge forced selling and lending stress.',
     inputSchema: { type: 'object', properties: { hours: { type: 'integer', description: '1-168, default 24' }, limit: { type: 'integer', description: '1-25, default 10' } }, required: [] },
     endpoint: '/api/liquidations',
   },
   {
     name: 'get_gas_advice',
     description: 'Send now or wait? Gas advice for Base, Ethereum or Arbitrum One from our own fee samples and 7 days of history ($0.002 USDC): recommendation with reason, ready EIP-1559 fee fields in wei, the week percentile, cheapest UTC hours, cost of a transfer, token transfer and swap in ETH and USD. Use before sending a transaction.',
-    inputSchema: { type: 'object', properties: { chain: { type: 'string', description: 'base (default), ethereum or arbitrum' } }, required: [] },
+    inputSchema: { type: 'object', properties: { chain: { type: 'string', enum: ['base', 'ethereum', 'arbitrum'], default: 'base', description: 'base (default), ethereum or arbitrum' } }, required: [] },
     endpoint: '/api/gas-advice',
   },
   {
     name: 'get_dex_candles',
     description: 'Hourly candles of liquid Base pairs (ETH, BTC, cbETH, wstETH, EURC, USDT, AERO, VIRTUAL, DEGEN, BRETT) from our own reads of every Uniswap v3 swap ($0.003 USDC): OHLC, volume, buys and sells up to 7 days, 24-hour change, last close checked against a second pool. Use for a verifiable on-chain price history.',
-    inputSchema: { type: 'object', properties: { pair: { type: 'string', description: 'e.g. ETH-USDC, BTC-USDC, AERO-ETH' }, hours: { type: 'integer', description: '1-168, default 24' } }, required: ['pair'] },
+    inputSchema: { type: 'object', properties: { pair: { type: 'string', enum: ['ETH-USDC', 'BTC-USDC', 'BTC-ETH', 'cbETH-ETH', 'wstETH-ETH', 'EURC-USDC', 'USDT-USDC', 'AERO-ETH', 'VIRTUAL-ETH', 'DEGEN-ETH', 'BRETT-ETH'], description: 'the pair, base-quote' }, hours: { type: 'integer', description: '1-168, default 24' } }, required: ['pair'] },
     endpoint: '/api/dex-candles',
   },
   {
@@ -176,7 +176,7 @@ export const TOOLS = [
   {
     name: 'get_robinhood_movers',
     description: 'Most traded tokens on Robinhood Chain, or the largest risers or fallers, over 1-72 hours from our own swap index (Uniswap v4, v3, v2-style; $0.003 USDC): USD price, change, volume, trades. Thin tokens and volume from a few huge trades are left out. Use to see what trades on Robinhood Chain.',
-    inputSchema: { type: 'object', properties: { sort: { type: 'string', description: 'volume, gainers or losers' }, hours: { type: 'integer', description: '1-72, default 24' }, limit: { type: 'integer', description: '1-50, default 25' } }, required: [] },
+    inputSchema: { type: 'object', properties: { sort: { type: 'string', enum: ['volume', 'gainers', 'losers'], default: 'volume', description: 'volume (default), gainers or losers' }, hours: { type: 'integer', description: '1-72, default 24' }, limit: { type: 'integer', description: '1-50, default 25' } }, required: [] },
     endpoint: '/api/robinhood/movers',
   },
   {
@@ -248,6 +248,49 @@ export function toolAnnotations(tool) {
     : { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true };
 }
 
+/**
+ * Sent in initialize. Clients with tool search (Claude Code loads only tool
+ * names and these instructions at start) decide from this text whether the
+ * server is relevant at all. Same text as the hosted MCP (mcp-http.js) except
+ * for how payment works here.
+ */
+export const MCP_INSTRUCTIONS = [
+  'AgentData: crypto data for AI agents, mostly read by us directly from the chains (Base, Arbitrum, Robinhood Chain, Solana).',
+  'Typical questions: is this token a rug or honeypot (get_memecoin_risk); how close is this wallet to liquidation (get_wallet_risk; watch_condition for an alert); what is this address, transaction, token or balance (get_chain_account, get_chain_tx, get_chain_token, get_chain_balances); who pays funding and are traders long or short on GMX (get_perp_funding, get_perp_positioning); recent DeFi liquidations (get_liquidations); send now or wait for gas (get_gas_advice); on-chain prices and candles on Base and Robinhood Chain (get_dex_prices, get_dex_candles, get_robinhood_price, get_robinhood_movers); is an x402 seller safe to pay (check_x402_payee).',
+  'Free: get_tool_pricing (every price), get_signal_calibration (scored track record, misses included), try_sentiment (sample).',
+  'Paid tools cost $0.002-0.010 USDC per call via x402 on Base; the price is in each description and in the tool\'s _meta. Errors and bad input are never charged; every paid answer carries a signed receipt.',
+  'Paying: with AGENTDATA_BUYER_PRIVATE_KEY set this server pays each call itself, within a per-call cap (AGENTDATA_MAX_PAYMENT_USDC) and a session budget (AGENTDATA_SESSION_BUDGET_USDC). Without a key, paid tools return the x402 payment terms.',
+  'Answers are facts, levels and readings, not trading advice.',
+].join('\n');
+
+// Short display names (MCP `title`), same as the hosted MCP.
+const TOOL_TITLES = {
+  get_memecoin_risk: 'Token rug check', get_wallet_risk: 'Wallet liquidation risk', watch_condition: 'Wallet health alert',
+  get_wallet_profile: 'Wallet profile (Base)', check_x402_payee: 'x402 seller check', get_x402_market: 'x402 market statistics',
+  get_base_launches: 'New Base token launches', get_dex_prices: 'ETH and BTC on-chain price', get_dex_candles: 'Base DEX candles',
+  get_perp_funding: 'GMX funding rates', get_perp_positioning: 'GMX long/short positioning', get_liquidations: 'DeFi liquidations',
+  get_gas_advice: 'Gas advice', get_gas_prices: 'Gas prices', get_base_activity: 'Base network activity',
+  get_stablecoin_peg: 'Stablecoin peg', get_sentiment: 'Market sentiment', get_crypto_news: 'Crypto news',
+  classify_crypto_text: 'Crypto text classifier', get_robinhood_price: 'Robinhood Chain token price', get_robinhood_movers: 'Robinhood Chain movers',
+  get_chain_balances: 'Address balances', get_chain_account: 'Address type lookup', get_chain_tx: 'Transaction decoder', get_chain_token: 'Token metadata',
+  get_signal_calibration: 'Track record (free)', get_tool_pricing: 'Price list (free)', try_sentiment: 'Sentiment sample (free)',
+  find_x402_services: 'Find x402 services', get_new_memecoins: 'New memecoin pools', check_trade: 'Pre-trade red flags',
+};
+export const toolTitle = (t) => TOOL_TITLES[t.name] || t.name.replace(/^get_/, '').replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
+
+/** What tools/list says about one tool: title, schema, hints, and for paid tools the price as data. */
+export function toolListEntry(t) {
+  const price = !isFree(t) && (String(t.description || '').match(/\$([0-9.]+) USDC/) || [])[1];
+  return {
+    name: t.name,
+    title: toolTitle(t),
+    description: t.description,
+    inputSchema: t.inputSchema,
+    annotations: { title: toolTitle(t), ...toolAnnotations(t) },
+    ...(price ? { _meta: { 'com.agentdata-api/price': { usdc: price, network: 'eip155:8453', scheme: 'exact', protocol: 'x402' } } } : {}),
+  };
+}
+
 // ============ X402 CLIENT (optional auto-pay) ============
 
 let x402Fetch = null;
@@ -267,17 +310,12 @@ async function main() {
   x402Fetch = initX402Client();
 
   const server = new Server(
-    { name: 'agentdata-mcp', version: PACKAGE_VERSION },
-    { capabilities: { tools: {} } }
+    { name: 'agentdata-mcp', title: 'AgentData — crypto data for AI agents', version: PACKAGE_VERSION },
+    { capabilities: { tools: {} }, instructions: MCP_INSTRUCTIONS }
   );
 
   server.setRequestHandler(ListToolsRequestSchema, async () => ({
-    tools: TOOLS.map(t => ({
-      name: t.name,
-      description: t.description,
-      inputSchema: t.inputSchema,
-      annotations: toolAnnotations(t),
-    })),
+    tools: TOOLS.map(toolListEntry),
   }));
 
   server.setRequestHandler(CallToolRequestSchema, async (request) => {
@@ -291,9 +329,17 @@ async function main() {
       if (v !== undefined && v !== null) url.searchParams.set(k, String(v));
     }
 
+    // A payment the client signed itself (x402 MCP transport), used when this
+    // process has no buyer key of its own.
+    const metaPayment = !x402Fetch && request.params?._meta?.['x402/payment'];
+    const headers = {};
+    if (metaPayment && typeof metaPayment === 'object' && metaPayment.x402Version === 2) {
+      headers['payment-signature'] = Buffer.from(JSON.stringify(metaPayment)).toString('base64');
+    }
+
     try {
       const fetcher = x402Fetch || fetch;
-      const res = await fetcher(url.toString(), { signal: AbortSignal.timeout(60_000) });
+      const res = await fetcher(url.toString(), { headers, signal: AbortSignal.timeout(60_000) });
 
       if (res.status === 402) {
         const header = res.headers.get('payment-required');
@@ -301,12 +347,25 @@ async function main() {
         if (header) {
           try { paymentInfo = JSON.parse(Buffer.from(header, 'base64').toString('utf8')); } catch {}
         }
+        // The x402 MCP transport: the requirements in structuredContent and the
+        // same JSON in content[0].text; the Bazaar listing is left out.
+        const { bazaar, ...extensions } = paymentInfo.extensions || {};
+        const required = {
+          x402Version: paymentInfo.x402Version ?? 2,
+          error: paymentInfo.error || 'Payment required',
+          ...(paymentInfo.resource ? { resource: paymentInfo.resource } : {}),
+          accepts: paymentInfo.accepts || [],
+          ...(Object.keys(extensions).length ? { extensions } : {}),
+        };
         return {
-          content: [{
-            type: 'text',
-            text: `Payment required. To use this endpoint, either:\n1. Set AGENTDATA_BUYER_PRIVATE_KEY env var for auto-pay\n2. Or manually pay: ${JSON.stringify(paymentInfo.accepts?.[0] || {}, null, 2)}`,
-          }],
           isError: true,
+          structuredContent: required,
+          content: [
+            { type: 'text', text: JSON.stringify(required) },
+            { type: 'text', text: metaPayment
+              ? 'The payment in _meta["x402/payment"] was not accepted; the reason is in "error" above. Sign fresh requirements and retry.'
+              : 'Payment required. Set AGENTDATA_BUYER_PRIVATE_KEY for auto-pay, or retry with a signed x402 payload in _meta["x402/payment"] (x402 MCP transport).' },
+          ],
         };
       }
 
@@ -325,8 +384,16 @@ async function main() {
       const sig = res.headers.get('x-agentdata-receipt-signature');
       const parts = [JSON.stringify(data, null, 2)];
       if (signed && sig) parts.push(`Signed receipt: ${signed}\nReceipt signature: ${sig}\nVerify free: GET ${BASE_URL}/receipts/verify?receipt=<receipt>&signature=<signature>. bodySha256 is the SHA-256 of the compact JSON of the data above; signer at ${BASE_URL}/.well-known/agentdata-receipts.json.`);
+      let settlement = null;
+      try { const h = res.headers.get('payment-response'); settlement = h ? JSON.parse(Buffer.from(h, 'base64').toString('utf8')) : null; } catch { /* no settlement to report */ }
+      const meta = {
+        ...(settlement ? { 'x402/payment-response': settlement } : {}),
+        ...(signed && sig ? { 'com.agentdata-api/receipt': { receipt: signed, signature: sig, verify: `${BASE_URL}/receipts/verify` } } : {}),
+      };
       return {
         content: [{ type: 'text', text: parts.join('\n\n') }],
+        ...(data && typeof data === 'object' && !Array.isArray(data) ? { structuredContent: data } : {}),
+        ...(Object.keys(meta).length ? { _meta: meta } : {}),
       };
     } catch (e) {
       return {

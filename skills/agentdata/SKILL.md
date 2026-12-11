@@ -108,7 +108,7 @@ https://agentdata-api.com/llms.txt
 | Positioning on GMX v2 per asset: open interest long/short, long share, change over 1 h / 24 h / 7 d | `/api/perp-positioning?asset=ETH` | $0.003 |
 | Hourly candles of liquid Base pairs (ETH, BTC, LSTs, EURC, AERO, VIRTUAL …) from Uniswap v3 swaps, checked against a second pool | `/api/dex-candles?pair=ETH-USDC` | $0.003 |
 | Gas advice for Base, Ethereum or Arbitrum: send now or wait, fee fields, cost of a transfer or swap | `/api/gas-advice?chain=ethereum` | $0.002 |
-| Liquidations in Base lending (Aave v3, Compound v3, Moonwell, Morpho Blue), per protocol and asset | `/api/liquidations?hours=24` | $0.003 |
+| Liquidations in Base lending (Aave v3, Compound v3, Moonwell, Morpho Blue) and GMX v2 perps on Arbitrum, per protocol, asset and market | `/api/liquidations?hours=24` | $0.003 |
 | Balances, account type (wallet, EIP-7702 delegation, contract), a decoded transaction or a token contract on Base, Arbitrum or Robinhood Chain | `/api/chain/balances?chain=base&address=0x…` (also `/account`, `/tx?hash=`, `/token`) | $0.002 |
 | Price of a token on Robinhood Chain (Uniswap v4, v3, v2-style pools): USD price, change 1 h / 24 h, volume, hourly candles | `/api/robinhood/price?token=0x…` | $0.003 |
 | Most traded tokens, risers or fallers on Robinhood Chain (Uniswap v4, v3, v2-style pools) | `/api/robinhood/movers?sort=volume` | $0.003 |
