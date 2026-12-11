@@ -70,6 +70,12 @@ export const TOOLS = [
     endpoint: '/api/grid/classify',
   },
   {
+    name: 'try_memecoin_risk',
+    description: 'FREE SAMPLE, no payment: the complete answer of get_memecoin_risk (token rug check, honeypot, liquidity, holders, risk level with findings) for one fixed well-known token per chain, refreshed hourly. Use once to see the format and depth before paying for a token of your own. Rate-limited to 30 requests/min.',
+    inputSchema: { type: 'object', properties: { chain: { type: 'string', enum: ['solana', 'base', 'robinhood'], default: 'solana', description: 'which chain\'s example token' } }, required: [] },
+    endpoint: '/api/try/memecoin-risk',
+  },
+  {
     name: 'try_sentiment',
     description: 'FREE SAMPLE, no payment: the Fear & Greed component of market sentiment. Use once to test the connection or for a rough mood reading. Rate-limited to 30 requests/min. The paid get_sentiment adds GMX long/short positioning, 24-hour news tone and whether the three agree.',
     inputSchema: { type: 'object', properties: {}, required: [] },
@@ -257,7 +263,7 @@ export function toolAnnotations(tool) {
 export const MCP_INSTRUCTIONS = [
   'AgentData: crypto data for AI agents, mostly read by us directly from the chains (Base, Arbitrum, Robinhood Chain, Solana).',
   'Typical questions: is this token a rug or honeypot (get_memecoin_risk); how close is this wallet to liquidation (get_wallet_risk; watch_condition for an alert); what is this address, transaction, token or balance (get_chain_account, get_chain_tx, get_chain_token, get_chain_balances); who pays funding and are traders long or short on GMX (get_perp_funding, get_perp_positioning); recent DeFi liquidations (get_liquidations); send now or wait for gas (get_gas_advice); on-chain prices and candles on Base and Robinhood Chain (get_dex_prices, get_dex_candles, get_robinhood_price, get_robinhood_movers); is an x402 seller safe to pay (check_x402_payee).',
-  'Free: get_tool_pricing (every price), get_signal_calibration (scored track record, misses included), try_sentiment (sample).',
+  'Free: get_tool_pricing (every price), get_signal_calibration (scored track record, misses included), try_memecoin_risk (the full rug check for a fixed example token), try_sentiment (sample).',
   'Paid tools cost $0.002-0.010 USDC per call via x402 on Base; the price is in each description and in the tool\'s _meta. Errors and bad input are never charged; every paid answer carries a signed receipt.',
   'Paying: with AGENTDATA_BUYER_PRIVATE_KEY set this server pays each call itself, within a per-call cap (AGENTDATA_MAX_PAYMENT_USDC) and a session budget (AGENTDATA_SESSION_BUDGET_USDC). Without a key, paid tools return the x402 payment terms.',
   'Answers are facts, levels and readings, not trading advice.',
@@ -273,7 +279,7 @@ const TOOL_TITLES = {
   get_stablecoin_peg: 'Stablecoin peg', get_sentiment: 'Market sentiment', get_crypto_news: 'Crypto news',
   classify_crypto_text: 'Crypto text classifier', get_robinhood_price: 'Robinhood Chain token price', get_robinhood_movers: 'Robinhood Chain movers',
   get_chain_balances: 'Address balances', get_chain_account: 'Address type lookup', get_chain_tx: 'Transaction decoder', get_chain_token: 'Token metadata',
-  get_signal_calibration: 'Track record (free)', get_tool_pricing: 'Price list (free)', try_sentiment: 'Sentiment sample (free)',
+  get_signal_calibration: 'Track record (free)', get_tool_pricing: 'Price list (free)', try_sentiment: 'Sentiment sample (free)', try_memecoin_risk: 'Rug check sample (free)',
   find_x402_services: 'Find x402 services', get_new_memecoins: 'New memecoin pools', check_trade: 'Pre-trade red flags',
 };
 export const toolTitle = (t) => TOOL_TITLES[t.name] || t.name.replace(/^get_/, '').replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
