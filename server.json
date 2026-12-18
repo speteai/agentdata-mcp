@@ -7,7 +7,7 @@
     "url": "https://github.com/speteai/agentdata-mcp",
     "source": "github"
   },
-  "version": "2.7.0",
+  "version": "2.8.0",
   "websiteUrl": "https://agentdata-api.com",
   "remotes": [
     {
@@ -19,7 +19,7 @@
     {
       "registryType": "npm",
       "identifier": "agentdata-mcp",
-      "version": "2.7.0",
+      "version": "2.8.0",
       "transport": {
         "type": "stdio"
       },

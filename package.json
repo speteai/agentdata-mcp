@@ -1,6 +1,6 @@
 {
   "name": "agentdata-mcp",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "description": "MCP server for AgentData API: token rug checks, wallet liquidation risk, DeFi liquidations, GMX funding, on-chain prices, gas advice and chain lookups for AI agents, paid per call via x402",
   "type": "module",
   "main": "index.js",

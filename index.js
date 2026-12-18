@@ -90,7 +90,7 @@ export const TOOLS = [
       op: { type: 'string', enum: ['above','below'] }, threshold: { type: 'number' }, hours: { type: 'number' },
       webhook: { type: 'string', description: 'public https URL that receives a signed POST when the watch fires' },
       ntfy: { type: 'string', description: 'ntfy.sh topic, 12-64 characters, that receives a push when the watch fires' },
-    }, required: ['signal','op','threshold'] },
+    }, required: ['signal','subject','op','threshold'] },
     endpoint: '/api/watch',
   },
   {
@@ -356,7 +356,9 @@ async function main() {
     // A payment the client signed itself (x402 MCP transport), used when this
     // process has no buyer key of its own.
     const metaPayment = !x402Fetch && request.params?._meta?.['x402/payment'];
-    const headers = {};
+    // Named, so calls through this package can be told apart from any other Node
+    // client in the server's request log (they all arrived as "node" until 2.8.0).
+    const headers = { 'user-agent': `agentdata-mcp/${PACKAGE_VERSION}` };
     if (metaPayment && typeof metaPayment === 'object' && metaPayment.x402Version === 2) {
       headers['payment-signature'] = Buffer.from(JSON.stringify(metaPayment)).toString('base64');
     }
