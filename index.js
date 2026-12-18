@@ -35,7 +35,7 @@ export const TOOLS = [
   // /calibration after 7 days, so the record can be checked before trusting it.
   {
     name: 'get_memecoin_risk',
-    description: 'Token rug check and honeypot check for one memecoin on Solana, Base or Robinhood Chain ($0.005 USDC): real-asset liquidity, pool age, sell tax, liquidity lock, holders; unknowns stay unknown. Context: wash trading, the creator\'s earlier tokens; on Robinhood also Pons curve progress and first-minute buyers. One-line headline included. Use when assessing one specific token. Not a buy or sell signal: most new tokens die within a week whatever the level.',
+    description: 'Token rug check and honeypot check for one memecoin on Solana, Base or Robinhood Chain ($0.005 USDC): real-asset liquidity, pool age, sell tax, liquidity lock, holders; unknowns stay unknown. Context: wash trading; on Robinhood also the creator\'s Pons launches, curve progress and first-minute buyers. One-line headline included. Use when assessing one specific token. Not a buy or sell signal: most new tokens die within a week whatever the level.',
     inputSchema: { type: 'object', properties: {
       chain: { type: 'string', enum: ['solana', 'base', 'robinhood'], description: 'Chain the token lives on' },
       token: { type: 'string', description: 'Mint address (Solana) or 0x contract address (Base, Robinhood Chain)' },
@@ -83,10 +83,10 @@ export const TOOLS = [
   },
   {
     name: 'watch_condition',
-    description: 'Leave a condition on a wallet health factor and let this always-on server check it every 5 minutes ($0.010 USDC, up to 168h). Use when you will not be running at the moment it matters. Pass webhook= (signed POST) or ntfy= (push topic) to be woken when it fires; /watch/status?wallet=&token= stays free. For a wallet use signal=wallet-health&subject=<address>&op=below&threshold=1.3. Not for reading a value now.',
+    description: 'Leave a condition on a wallet health factor or a token\'s risk score and let this always-on server check it every 5 minutes ($0.010 USDC, up to 168h). Use when you will not be running at the moment it matters. Pass webhook= (signed POST) or ntfy= (push topic) to be woken when it fires; /watch/status?wallet=&token= stays free. Wallet: signal=wallet-health&subject=<address>&op=below&threshold=1.3. Token: signal=token-risk&subject=base:<token>&op=above&threshold=70. Not for reading a value now.',
     inputSchema: { type: 'object', properties: {
-      signal: { type: 'string', enum: ['wallet-health'], description: 'wallet-health (the only watchable signal)' },
-      subject: { type: 'string', description: 'the 0x address whose lending health is watched' },
+      signal: { type: 'string', enum: ['wallet-health', 'token-risk'], description: 'wallet-health (lending health factor) or token-risk (risk score 0-100 of get_memecoin_risk)' },
+      subject: { type: 'string', description: 'wallet-health: the 0x wallet on Base; token-risk: <chain>:<token>, chain solana, base or robinhood' },
       op: { type: 'string', enum: ['above','below'] }, threshold: { type: 'number' }, hours: { type: 'number' },
       webhook: { type: 'string', description: 'public https URL that receives a signed POST when the watch fires' },
       ntfy: { type: 'string', description: 'ntfy.sh topic, 12-64 characters, that receives a push when the watch fires' },
@@ -166,6 +166,12 @@ export const TOOLS = [
     description: 'Send now or wait? Gas advice for Base, Ethereum or Arbitrum One from our own fee samples and 7 days of history ($0.002 USDC): recommendation with reason, ready EIP-1559 fee fields in wei, the week percentile, cheapest UTC hours, cost of a transfer, token transfer and swap in ETH and USD. Use before sending a transaction.',
     inputSchema: { type: 'object', properties: { chain: { type: 'string', enum: ['base', 'ethereum', 'arbitrum'], default: 'base', description: 'base (default), ethereum or arbitrum' } }, required: [] },
     endpoint: '/api/gas-advice',
+  },
+  {
+    name: 'get_market_snapshot',
+    description: 'On-chain market snapshot in one payment ($0.010 USDC instead of $0.014 for the six parts): ETH and BTC from Base pools, stablecoin pegs, GMX long/short positioning and funding, DeFi liquidations of the last 24 hours and Base gas advice, all read by us from the chains at the same moment. Use for a periodic market check; for one part alone call its own tool.',
+    inputSchema: { type: 'object', properties: {} },
+    endpoint: '/api/market-snapshot',
   },
   {
     name: 'get_dex_candles',
@@ -299,6 +305,7 @@ const TOOL_TITLES = {
   get_chain_balances: 'Address balances', get_chain_account: 'Address type lookup', get_chain_tx: 'Transaction decoder', get_chain_token: 'Token metadata',
   get_signal_calibration: 'Track record (free)', get_tool_pricing: 'Price list (free)', try_sentiment: 'Sentiment sample (free)', try_memecoin_risk: 'Rug check sample (free)',
   find_x402_services: 'Find x402 services', get_new_memecoins: 'New memecoin pools', check_trade: 'Pre-trade red flags',
+  get_market_snapshot: 'On-chain market snapshot',
 };
 export const toolTitle = (t) => TOOL_TITLES[t.name] || t.name.replace(/^get_/, '').replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
 
