@@ -193,8 +193,8 @@ export const TOOLS = [
   },
   {
     name: 'check_x402_payee',
-    description: 'Check an x402 recipient before paying it ($0.005 USDC): sanctions lists and USDC block list, wallet or contract, and its gasless USDC payment history on Base over 30 days. Use before paying a service you do not know, with the payTo address of its 402 reply.',
-    inputSchema: { type: 'object', properties: { address: { type: 'string', description: 'payTo address (0x…)' } }, required: ['address'] },
+    description: 'Check an x402 service before paying it ($0.005 USDC): give its URL or its payTo address. For a URL we call it once unpaid and read its 402: is it up, what does it ask, in which asset, to whom. Then sanctions lists and USDC block list, wallet or contract, and the payee\'s gasless USDC payment history on Base over 30 days. Use before paying a service you do not know.',
+    inputSchema: { type: 'object', properties: { url: { type: 'string', description: 'the x402 endpoint you are about to pay (https://…); or give address' }, address: { type: 'string', description: 'payTo address (0x…) from its 402 reply; or give url' } } },
     endpoint: '/api/x402/payee',
   },
   {
