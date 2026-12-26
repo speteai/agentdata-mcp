@@ -8,6 +8,4 @@ If you still have it installed:
 2. If you used auto-pay mode, remove `AGENTDATA_BUYER_PRIVATE_KEY` from the configuration and move the remaining funds out of that wallet.
 3. Please do not send money to any address you know from this service.
 
-Refunds and invoices for earlier purchases: development@hrzschlg.de, with the transaction hash.
-
 The previous documentation is in the git history. License: [MIT](LICENSE).
